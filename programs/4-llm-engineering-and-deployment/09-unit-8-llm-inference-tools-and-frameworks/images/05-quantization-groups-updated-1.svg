@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 540">
+  <defs>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="1" dy="2" stdDeviation="2" flood-opacity="0.1"/>
+    </filter>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="800" height="540" fill="#ffffff"/>
+  
+  <!-- Title -->
+  <text x="400" y="40" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="700" fill="#1e293b" text-anchor="middle">Mixed-Precision Quantization: S, M, L</text>
+  <text x="400" y="65" font-family="system-ui, -apple-system, sans-serif" font-size="13" fill="#64748b" text-anchor="middle">Which tensors get higher-precision quantization</text>
+  
+  <!-- S (Small) Section -->
+  <g transform="translate(50, 95)">
+    <rect x="0" y="0" width="220" height="290" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1" filter="url(#shadow)"/>
+    
+    <!-- Header -->
+    <rect x="0" y="0" width="220" height="45" rx="12" fill="#6366f1"/>
+    <rect x="0" y="30" width="220" height="15" fill="#6366f1"/>
+    <text x="110" y="30" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">S (Small)</text>
+    
+    <!-- Subtitle -->
+    <text x="110" y="70" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#64748b" text-anchor="middle">Uniform quantization</text>
+    
+    <!-- Layer visualization - all same color -->
+    <g transform="translate(20, 88)">
+      <text x="0" y="0" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#64748b">All tensors get same precision:</text>
+      
+      <!-- All layers same color (Q4) -->
+      <rect x="0" y="15" width="172" height="18" rx="3" fill="#6366f1" stroke="#4f46e5" stroke-width="1"/>
+      <text x="86" y="28" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#fff" text-anchor="middle">attention.wv → Q4</text>
+      
+      <rect x="0" y="37" width="172" height="18" rx="3" fill="#6366f1" stroke="#4f46e5" stroke-width="1"/>
+      <text x="86" y="50" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#fff" text-anchor="middle">attention.wo → Q4</text>
+      
+      <rect x="0" y="59" width="172" height="18" rx="3" fill="#6366f1" stroke="#4f46e5" stroke-width="1"/>
+      <text x="86" y="72" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#fff" text-anchor="middle">ffn_down → Q4</text>
+      
+      <rect x="0" y="81" width="172" height="18" rx="3" fill="#6366f1" stroke="#4f46e5" stroke-width="1"/>
+      <text x="86" y="94" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#fff" text-anchor="middle">other layers → Q4</text>
+    </g>
+    
+    <text x="110" y="205" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#64748b" text-anchor="middle">No layers upgraded</text>
+    
+    <!-- Pros/Cons -->
+    <line x1="20" y1="218" x2="200" y2="218" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="30" y="240" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#16a34a">✓ Smallest file size</text>
+    <text x="30" y="258" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#dc2626">✗ Lowest quality</text>
+    <text x="30" y="278" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#64748b">→ Only if size critical</text>
+  </g>
+  
+  <!-- M (Medium) Section - Highlighted -->
+  <g transform="translate(290, 95)">
+    <rect x="0" y="0" width="220" height="290" rx="12" fill="#ecfdf5" stroke="#10b981" stroke-width="2" filter="url(#shadow)"/>
+    
+    <!-- Header -->
+    <rect x="0" y="0" width="220" height="45" rx="12" fill="#10b981"/>
+    <rect x="0" y="30" width="220" height="15" fill="#10b981"/>
+    <text x="110" y="30" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">M (Medium)</text>
+    
+    <!-- Subtitle -->
+    <text x="110" y="70" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#64748b" text-anchor="middle">Key tensors upgraded</text>
+    
+    <!-- Layer visualization - mixed colors -->
+    <g transform="translate(20, 88)">
+      <text x="0" y="0" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#64748b">Important tensors get more bits:</text>
+      
+      <!-- Key layers get higher precision -->
+      <rect x="0" y="15" width="172" height="18" rx="3" fill="#f59e0b" stroke="#d97706" stroke-width="1"/>
+      <text x="86" y="28" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#fff" text-anchor="middle">attention.wv → Q5/Q6</text>
+      
+      <rect x="0" y="37" width="172" height="18" rx="3" fill="#10b981" stroke="#059669" stroke-width="1"/>
+      <text x="86" y="50" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#fff" text-anchor="middle">attention.wo → Q4</text>
+      
+      <rect x="0" y="59" width="172" height="18" rx="3" fill="#f59e0b" stroke="#d97706" stroke-width="1"/>
+      <text x="86" y="72" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#fff" text-anchor="middle">ffn_down → Q5/Q6</text>
+      
+      <rect x="0" y="81" width="172" height="18" rx="3" fill="#10b981" stroke="#059669" stroke-width="1"/>
+      <text x="86" y="94" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#fff" text-anchor="middle">other layers → Q4</text>
+    </g>
+    
+    <text x="110" y="205" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#64748b" text-anchor="middle">Attention + FFN upgraded</text>
+    
+    <!-- Pros/Cons -->
+    <line x1="20" y1="218" x2="200" y2="218" stroke="#d1fae5" stroke-width="1"/>
+    <text x="30" y="240" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#16a34a">✓ Good quality</text>
+    <text x="30" y="258" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#16a34a">✓ Reasonable file size</text>
+    <text x="30" y="278" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#10b981" font-weight="600">→ Recommended choice</text>
+  </g>
+  
+  <!-- L (Large) Section -->
+  <g transform="translate(530, 95)">
+    <rect x="0" y="0" width="220" height="290" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1" filter="url(#shadow)"/>
+    
+    <!-- Header -->
+    <rect x="0" y="0" width="220" height="45" rx="12" fill="#f59e0b"/>
+    <rect x="0" y="30" width="220" height="15" fill="#f59e0b"/>
+    <text x="110" y="30" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">L (Large)</text>
+    
+    <!-- Subtitle -->
+    <text x="110" y="70" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#64748b" text-anchor="middle">More tensors upgraded</text>
+    
+    <!-- Layer visualization - more high precision -->
+    <g transform="translate(20, 88)">
+      <text x="0" y="0" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#64748b">More tensors get higher bits:</text>
+      
+      <!-- More layers get higher precision -->
+      <rect x="0" y="15" width="172" height="18" rx="3" fill="#f59e0b" stroke="#d97706" stroke-width="1"/>
+      <text x="86" y="28" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#fff" text-anchor="middle">attention.wv → Q5/Q6</text>
+      
+      <rect x="0" y="37" width="172" height="18" rx="3" fill="#f59e0b" stroke="#d97706" stroke-width="1"/>
+      <text x="86" y="50" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#fff" text-anchor="middle">attention.wo → Q5</text>
+      
+      <rect x="0" y="59" width="172" height="18" rx="3" fill="#f59e0b" stroke="#d97706" stroke-width="1"/>
+      <text x="86" y="72" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#fff" text-anchor="middle">ffn_down → Q5/Q6</text>
+      
+      <rect x="0" y="81" width="172" height="18" rx="3" fill="#10b981" stroke="#059669" stroke-width="1"/>
+      <text x="86" y="94" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#fff" text-anchor="middle">other layers → Q4</text>
+    </g>
+    
+    <text x="110" y="205" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#64748b" text-anchor="middle">Most layers upgraded</text>
+    
+    <!-- Pros/Cons -->
+    <line x1="20" y1="218" x2="200" y2="218" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="30" y="240" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#16a34a">✓ Best quality at bit-level</text>
+    <text x="30" y="258" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#dc2626">✗ Largest file size</text>
+    <text x="30" y="278" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#64748b">→ Use for max quality</text>
+  </g>
+  
+  <!-- Key insight box -->
+  <g transform="translate(50, 410)">
+    <rect x="0" y="0" width="700" height="110" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="20" y="25" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#1e293b">Key insight:</text>
+    
+    <text x="30" y="50" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#475569">• S, M, L controls which layers get higher precision — not block sizes.</text>
+    <text x="30" y="70" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#475569">• Attention and feed-forward layers matter most for quality, so M and L upgrade them.</text>
+    <text x="30" y="90" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#475569">• File size difference is only a few percent. <tspan font-weight="600">Bit-width (Q4 vs Q8) matters far more.</tspan></text>
+  </g>
+</svg>

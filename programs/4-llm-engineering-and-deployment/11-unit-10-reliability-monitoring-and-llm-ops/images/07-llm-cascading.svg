@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400">
+  <defs>
+    <linearGradient id="cheapGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#10b981;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#059669;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="powerfulGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#8b5cf6;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#7c3aed;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="requestGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#3b82f6;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#2563eb;stop-opacity:1" />
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000" flood-opacity="0.1"/>
+    </filter>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="600" height="400" fill="#f8fafc"/>
+  
+  <!-- User Request Box (center: 300) -->
+  <rect x="200" y="20" width="200" height="50" rx="8" fill="url(#requestGradient)" filter="url(#shadow)"/>
+  <text x="300" y="52" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="white" text-anchor="middle">User Request</text>
+  
+  <!-- Arrow 1 -->
+  <line x1="300" y1="70" x2="300" y2="110" stroke="#64748b" stroke-width="2"/>
+  <polygon points="300,120 294,110 306,110" fill="#64748b"/>
+  
+  <!-- Cheap Model Box (center: 300) -->
+  <rect x="190" y="120" width="220" height="70" rx="10" fill="url(#cheapGradient)" filter="url(#shadow)"/>
+  <text x="300" y="150" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="600" fill="white" text-anchor="middle">Cheap Model</text>
+  <text x="300" y="172" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="rgba(255,255,255,0.85)" text-anchor="middle">(attempt first)</text>
+  
+  <!-- Cheap Model Label -->
+  <text x="430" y="145" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#64748b" text-anchor="start">← GPT-4o-mini, Haiku</text>
+  <rect x="430" y="155" width="100" height="22" rx="11" fill="#dcfce7"/>
+  <text x="480" y="170" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" fill="#16a34a" text-anchor="middle">90% of requests</text>
+  
+  <!-- Arrow 2 with condition -->
+  <line x1="300" y1="190" x2="300" y2="250" stroke="#64748b" stroke-width="2"/>
+  <polygon points="300,260 294,250 306,250" fill="#64748b"/>
+  
+  <!-- Condition Label -->
+  <rect x="310" y="205" width="180" height="30" rx="4" fill="#fef3c7"/>
+  <text x="400" y="225" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#92400e" text-anchor="middle">If confidence low or complex</text>
+  
+  <!-- Powerful Model Box (center: 300) -->
+  <rect x="190" y="260" width="220" height="70" rx="10" fill="url(#powerfulGradient)" filter="url(#shadow)"/>
+  <text x="300" y="290" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="600" fill="white" text-anchor="middle">Powerful Model</text>
+  <text x="300" y="312" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="rgba(255,255,255,0.85)" text-anchor="middle">(fallback)</text>
+  
+  <!-- Powerful Model Label -->
+  <text x="430" y="285" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#64748b" text-anchor="start">← GPT-4, Opus</text>
+  <rect x="430" y="295" width="100" height="22" rx="11" fill="#ede9fe"/>
+  <text x="480" y="310" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" fill="#7c3aed" text-anchor="middle">10% of requests</text>
+  
+  <!-- Success path from Cheap Model -->
+  <path d="M 190 155 L 80 155 L 80 360 L 200 360" stroke="#10b981" stroke-width="2" fill="none" stroke-dasharray="5,5"/>
+  <text x="60" y="250" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#10b981" text-anchor="middle" transform="rotate(-90, 60, 250)">Success</text>
+  
+  <!-- Response (center: 300) -->
+  <rect x="200" y="340" width="200" height="40" rx="8" fill="#1e293b" filter="url(#shadow)"/>
+  <text x="300" y="366" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="500" fill="white" text-anchor="middle">Response</text>
+  
+  <!-- Arrow from Powerful to Response -->
+  <line x1="300" y1="330" x2="300" y2="340" stroke="#64748b" stroke-width="2"/>
+</svg>

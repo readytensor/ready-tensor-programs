@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 460" width="1350" height="690">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#fafafa"/>
+      <stop offset="100%" style="stop-color:#f5f5f5"/>
+    </linearGradient>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="900" height="460" fill="url(#bgGrad)"/>
+  
+  <!-- Title -->
+  <text x="450" y="32" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="600" fill="#1e293b">KV Cache Quantization: Double Your Batch Capacity</text>
+  <text x="450" y="56" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" fill="#64748b">Same GPU memory, same model — just quantize the KV cache</text>
+
+  <!-- FP16 Section -->
+  <g transform="translate(30, 85)">
+    <!-- Header -->
+    <rect x="0" y="0" width="400" height="36" rx="8" fill="#fee2e2" stroke="#ef4444" stroke-width="2"/>
+    <text x="200" y="24" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="#b91c1c">FP16 KV Cache (0.5 MB/token)</text>
+    
+    <!-- GPU Memory box -->
+    <g transform="translate(0, 50)">
+      <rect x="0" y="0" width="400" height="200" rx="8" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/>
+      <text x="200" y="24" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#4338ca">GPU Memory (48 GB)</text>
+      
+      <!-- Model weights -->
+      <rect x="15" y="40" width="370" height="40" rx="4" fill="#818cf8"/>
+      <text x="200" y="65" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="500" fill="white">Model Weights (fixed)</text>
+      
+      <!-- KV Cache requests - 8 slots, each large -->
+      <g transform="translate(15, 95)">
+        <rect x="0" y="0" width="85" height="45" rx="4" fill="#f87171" stroke="#ef4444" stroke-width="1"/>
+        <text x="42" y="28" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="white">Req 1</text>
+        
+        <rect x="95" y="0" width="85" height="45" rx="4" fill="#fb923c" stroke="#f97316" stroke-width="1"/>
+        <text x="137" y="28" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="white">Req 2</text>
+        
+        <rect x="190" y="0" width="85" height="45" rx="4" fill="#facc15" stroke="#eab308" stroke-width="1"/>
+        <text x="232" y="28" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#78350f">Req 3</text>
+        
+        <rect x="285" y="0" width="85" height="45" rx="4" fill="#4ade80" stroke="#22c55e" stroke-width="1"/>
+        <text x="327" y="28" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="white">Req 4</text>
+        
+        <rect x="0" y="55" width="85" height="45" rx="4" fill="#60a5fa" stroke="#3b82f6" stroke-width="1"/>
+        <text x="42" y="83" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="white">Req 5</text>
+        
+        <rect x="95" y="55" width="85" height="45" rx="4" fill="#a78bfa" stroke="#8b5cf6" stroke-width="1"/>
+        <text x="137" y="83" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="white">Req 6</text>
+        
+        <rect x="190" y="55" width="85" height="45" rx="4" fill="#f472b6" stroke="#ec4899" stroke-width="1"/>
+        <text x="232" y="83" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="white">Req 7</text>
+        
+        <rect x="285" y="55" width="85" height="45" rx="4" fill="#94a3b8" stroke="#64748b" stroke-width="1"/>
+        <text x="327" y="83" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="white">Req 8</text>
+      </g>
+    </g>
+    
+    <!-- Result -->
+    <g transform="translate(0, 265)">
+      <rect x="0" y="0" width="400" height="50" rx="6" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+      <text x="200" y="22" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#b91c1c">Maximum concurrent requests:</text>
+      <text x="200" y="42" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#dc2626">8 requests</text>
+    </g>
+  </g>
+
+  <!-- FP8 Section -->
+  <g transform="translate(470, 85)">
+    <!-- Header -->
+    <rect x="0" y="0" width="400" height="36" rx="8" fill="#dcfce7" stroke="#22c55e" stroke-width="2"/>
+    <text x="200" y="24" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="#166534">FP8 KV Cache (0.25 MB/token)</text>
+    
+    <!-- GPU Memory box -->
+    <g transform="translate(0, 50)">
+      <rect x="0" y="0" width="400" height="200" rx="8" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/>
+      <text x="200" y="24" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#4338ca">GPU Memory (48 GB)</text>
+      
+      <!-- Model weights -->
+      <rect x="15" y="40" width="370" height="40" rx="4" fill="#818cf8"/>
+      <text x="200" y="65" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="500" fill="white">Model Weights (fixed)</text>
+      
+      <!-- KV Cache requests - 16 slots, each half size -->
+      <g transform="translate(15, 95)">
+        <!-- Row 1 -->
+        <rect x="0" y="0" width="40" height="45" rx="3" fill="#f87171" stroke="#ef4444" stroke-width="1"/>
+        <text x="20" y="28" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="white">1</text>
+        
+        <rect x="46" y="0" width="40" height="45" rx="3" fill="#fb923c" stroke="#f97316" stroke-width="1"/>
+        <text x="66" y="28" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="white">2</text>
+        
+        <rect x="92" y="0" width="40" height="45" rx="3" fill="#facc15" stroke="#eab308" stroke-width="1"/>
+        <text x="112" y="28" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#78350f">3</text>
+        
+        <rect x="138" y="0" width="40" height="45" rx="3" fill="#4ade80" stroke="#22c55e" stroke-width="1"/>
+        <text x="158" y="28" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="white">4</text>
+        
+        <rect x="184" y="0" width="40" height="45" rx="3" fill="#60a5fa" stroke="#3b82f6" stroke-width="1"/>
+        <text x="204" y="28" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="white">5</text>
+        
+        <rect x="230" y="0" width="40" height="45" rx="3" fill="#a78bfa" stroke="#8b5cf6" stroke-width="1"/>
+        <text x="250" y="28" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="white">6</text>
+        
+        <rect x="276" y="0" width="40" height="45" rx="3" fill="#f472b6" stroke="#ec4899" stroke-width="1"/>
+        <text x="296" y="28" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="white">7</text>
+        
+        <rect x="322" y="0" width="40" height="45" rx="3" fill="#94a3b8" stroke="#64748b" stroke-width="1"/>
+        <text x="342" y="28" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="white">8</text>
+        
+        <!-- Row 2 -->
+        <rect x="0" y="55" width="40" height="45" rx="3" fill="#2dd4bf" stroke="#14b8a6" stroke-width="1"/>
+        <text x="20" y="83" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="white">9</text>
+        
+        <rect x="46" y="55" width="40" height="45" rx="3" fill="#38bdf8" stroke="#0ea5e9" stroke-width="1"/>
+        <text x="66" y="83" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="white">10</text>
+        
+        <rect x="92" y="55" width="40" height="45" rx="3" fill="#c084fc" stroke="#a855f7" stroke-width="1"/>
+        <text x="112" y="83" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="white">11</text>
+        
+        <rect x="138" y="55" width="40" height="45" rx="3" fill="#fb7185" stroke="#f43f5e" stroke-width="1"/>
+        <text x="158" y="83" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="white">12</text>
+        
+        <rect x="184" y="55" width="40" height="45" rx="3" fill="#fbbf24" stroke="#f59e0b" stroke-width="1"/>
+        <text x="204" y="83" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#78350f">13</text>
+        
+        <rect x="230" y="55" width="40" height="45" rx="3" fill="#a3e635" stroke="#84cc16" stroke-width="1"/>
+        <text x="250" y="83" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#365314">14</text>
+        
+        <rect x="276" y="55" width="40" height="45" rx="3" fill="#67e8f9" stroke="#22d3ee" stroke-width="1"/>
+        <text x="296" y="83" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#164e63">15</text>
+        
+        <rect x="322" y="55" width="40" height="45" rx="3" fill="#d8b4fe" stroke="#c084fc" stroke-width="1"/>
+        <text x="342" y="83" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#581c87">16</text>
+      </g>
+    </g>
+    
+    <!-- Result -->
+    <g transform="translate(0, 265)">
+      <rect x="0" y="0" width="400" height="50" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+      <text x="200" y="22" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#166534">Maximum concurrent requests:</text>
+      <text x="200" y="42" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#16a34a">16 requests (2x more!)</text>
+    </g>
+  </g>
+
+  <!-- Bottom note -->
+  <g transform="translate(30, 410)">
+    <rect x="0" y="0" width="840" height="40" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+    <text x="420" y="26" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#92400e">💡 FP8 KV cache has minimal quality impact — the cached values don't need as much precision as model weights</text>
+  </g>
+</svg>
+

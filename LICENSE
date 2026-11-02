@@ -1,0 +1,16 @@
+Licences
+
+This repository does not have one licence for everything. Each lesson was published by Ready Tensor
+and its authors under its own licence, which is shown at the top of that lesson's page.
+
+- CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/): 138 lessons
+- CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/): 30 lessons
+- No licence specified: 3 lessons
+- CC BY-ND 4.0 (https://creativecommons.org/licenses/by-nd/4.0/): 1 lesson
+
+Lessons marked "Not specified" were published without a licence; no licence is granted for them.
+
+The publications in extras/ show their own licence at the top of each page.
+The quizzes in assessments/ come from the Ready Tensor website and were published without a licence.
+Code that the lessons link to lives in separate repositories under https://github.com/readytensor,
+each with its own licence.

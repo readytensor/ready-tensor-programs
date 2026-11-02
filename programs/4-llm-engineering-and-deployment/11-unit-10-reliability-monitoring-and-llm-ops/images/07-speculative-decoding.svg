@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 320">
+  <defs>
+    <linearGradient id="draftGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#f59e0b;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#d97706;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="verifyGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#8b5cf6;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#7c3aed;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="inputGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#3b82f6;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#2563eb;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="outputGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#10b981;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#059669;stop-opacity:1" />
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#000" flood-opacity="0.1"/>
+    </filter>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="700" height="320" fill="#f8fafc"/>
+  
+  <!-- Title -->
+  <text x="350" y="30" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#1e293b" text-anchor="middle">Speculative Decoding</text>
+  
+  <!-- Input Prompt -->
+  <rect x="30" y="130" width="100" height="50" rx="8" fill="url(#inputGradient)" filter="url(#shadow)"/>
+  <text x="80" y="160" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="500" fill="white" text-anchor="middle">Input</text>
+  
+  <!-- Arrow to Draft Model -->
+  <line x1="130" y1="155" x2="165" y2="155" stroke="#64748b" stroke-width="2"/>
+  <polygon points="175,155 165,149 165,161" fill="#64748b"/>
+  
+  <!-- Draft Model Box -->
+  <rect x="175" y="110" width="130" height="90" rx="10" fill="url(#draftGradient)" filter="url(#shadow)"/>
+  <text x="240" y="140" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="600" fill="white" text-anchor="middle">Draft Model</text>
+  <text x="240" y="160" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="rgba(255,255,255,0.85)" text-anchor="middle">(small, fast)</text>
+  <text x="240" y="185" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="rgba(255,255,255,0.7)" text-anchor="middle">Guesses 4-8 tokens</text>
+  
+  <!-- Draft tokens -->
+  <text x="240" y="55" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#64748b" text-anchor="middle">Draft tokens (speculative)</text>
+  <rect x="160" y="62" width="160" height="35" rx="6" fill="#fef3c7" filter="url(#shadow)"/>
+  <text x="240" y="84" font-family="ui-monospace, monospace" font-size="11" fill="#92400e" text-anchor="middle">"The cat sat on the"</text>
+  
+  <!-- Arrow from Draft to tokens -->
+  <path d="M 240 110 L 240 105" stroke="#d97706" stroke-width="2" fill="none"/>
+  <polygon points="240,97 234,107 246,107" fill="#d97706"/>
+  
+  <!-- Arrow to Verify Model -->
+  <line x1="305" y1="155" x2="375" y2="155" stroke="#64748b" stroke-width="2"/>
+  <polygon points="385,155 375,149 375,161" fill="#64748b"/>
+  
+  <!-- Verify Model Box -->
+  <rect x="385" y="110" width="130" height="90" rx="10" fill="url(#verifyGradient)" filter="url(#shadow)"/>
+  <text x="450" y="140" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="600" fill="white" text-anchor="middle">Large Model</text>
+  <text x="450" y="160" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="rgba(255,255,255,0.85)" text-anchor="middle">(verify)</text>
+  <text x="450" y="185" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="rgba(255,255,255,0.7)" text-anchor="middle">1 forward pass</text>
+  
+  <!-- Verified tokens -->
+  <rect x="370" y="215" width="160" height="35" rx="6" fill="#dcfce7" filter="url(#shadow)"/>
+  <text x="450" y="237" font-family="ui-monospace, monospace" font-size="11" fill="#166534" text-anchor="middle">"The cat sat on the" ✓</text>
+  <text x="450" y="270" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#64748b" text-anchor="middle">Verified tokens (accepted)</text>
+  
+  <!-- Arrow from Verify to tokens -->
+  <path d="M 450 200 L 450 205" stroke="#7c3aed" stroke-width="2" fill="none"/>
+  <polygon points="450,215 444,205 456,205" fill="#7c3aed"/>
+  
+  <!-- Arrow to Output -->
+  <line x1="515" y1="155" x2="555" y2="155" stroke="#64748b" stroke-width="2"/>
+  <polygon points="565,155 555,149 555,161" fill="#64748b"/>
+  
+  <!-- Output -->
+  <rect x="565" y="130" width="100" height="50" rx="8" fill="url(#outputGradient)" filter="url(#shadow)"/>
+  <text x="615" y="160" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="500" fill="white" text-anchor="middle">Output</text>
+  
+  <!-- Speed badge -->
+  <rect x="560" y="195" width="110" height="24" rx="12" fill="#ecfdf5" stroke="#10b981" stroke-width="1"/>
+  <text x="615" y="212" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" fill="#059669" text-anchor="middle">⚡ 2-3x faster</text>
+  
+  <!-- Annotation: single pass -->
+  <rect x="370" y="288" width="160" height="22" rx="4" fill="#ede9fe"/>
+  <text x="450" y="303" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#7c3aed" text-anchor="middle">Verifies all tokens in one pass</text>
+</svg>
